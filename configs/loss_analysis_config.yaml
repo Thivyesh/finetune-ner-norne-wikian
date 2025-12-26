@@ -1,0 +1,109 @@
+# Loss Progression Analysis Configuration
+# This config allows you to analyze any training phase for loss progression issues
+
+# Analysis settings
+analysis:
+  # Name of the training phase to analyze
+  phase_name: "phase5"
+
+  # Base directory containing checkpoints
+  checkpoint_base_dir: "nb-bert-norne-wikiann-ner-phase5"
+
+  # Output directory for analysis results
+  output_dir: "nb-bert-norne-wikiann-ner-phase5"
+
+  # Device to use for analysis (mps, cuda, cpu)
+  device: "mps"
+
+  # Checkpoint selection strategy
+  checkpoint_strategy: "auto"  # Options: "auto", "manual", "all"
+
+  # Manual checkpoint list (used if checkpoint_strategy = "manual")
+  # Format: list of checkpoint directory names
+  manual_checkpoints:
+    - "checkpoint-6234"
+    - "checkpoint-12468"
+    - "checkpoint-18702"
+
+  # Auto checkpoint detection (used if checkpoint_strategy = "auto")
+  auto_checkpoint:
+    # Pattern to match checkpoint directories (glob pattern)
+    pattern: "checkpoint-*"
+
+    # Sort checkpoints by (step_number or name)
+    sort_by: "step_number"
+
+    # Limit number of checkpoints to analyze (null = all)
+    max_checkpoints: 5  # Test with first 5 checkpoints only
+
+  # Loss comparison strategy
+  loss_comparison:
+    # How to identify "baseline" epoch (lowest_loss, first, last, or specific epoch number)
+    baseline_epoch: "lowest_loss"
+
+    # How to identify "comparison" epoch (last, highest_loss, or specific epoch number)
+    comparison_epoch: "last"
+
+    # Minimum loss increase to flag as problematic (absolute value)
+    min_loss_increase_threshold: 0.01
+
+    # Top N samples to analyze in detail
+    top_n_samples: 10
+
+    # Export all flagged samples to CSV
+    export_csv: true
+
+    # Include sample text in output
+    include_sample_text: true
+
+    # Include entity analysis
+    include_entity_analysis: true
+
+    # Include loss trajectory visualization
+    include_trajectory: true
+
+# Output settings
+output:
+  # Save detailed results to text file
+  save_text_report: true
+
+  # Save sample IDs with increasing loss to CSV
+  save_csv: true
+
+  # Save loss trajectories to JSON
+  save_json: true
+
+  # Create visualizations (requires matplotlib)
+  create_plots: false
+
+  # Verbosity level (INFO, DEBUG, WARNING)
+  log_level: "INFO"
+
+# Optional: Automatic filtering configuration
+# If enabled, samples flagged as problematic can be automatically added to problematic_samples_to_drop.csv
+auto_filter:
+  enabled: false
+
+  # Criteria for auto-flagging samples
+  criteria:
+    # Minimum loss increase to auto-flag
+    min_loss_increase: 0.5
+
+    # Minimum final loss value
+    min_final_loss: 1.0
+
+    # Sample must have no entities (true/false/null)
+    requires_no_entities: null
+
+    # Sample length thresholds
+    max_length: 5  # Flag very short samples
+    min_length: null
+
+  # Where to save flagged samples
+  output_file: "problematic_samples_to_drop.csv"
+
+  # Append to existing file or overwrite
+  append_mode: true
+
+  # Require manual review before adding to filter list
+  require_confirmation: true

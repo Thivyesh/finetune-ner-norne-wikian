@@ -1,0 +1,13 @@
+sentence_text,reason,split,language
+Sharia,Single-word sample with missing annotation,validation,nob
+Ombudsmannen,Single-word sample with missing annotation,validation,nob
+Apatheia,Single-word sample with missing annotation,validation,nno
+Robot-skrekken,Single-word sample - no context,validation,nno
+3D-motor,Single-word sample - no context,validation,nob
+Noveller,Single-word sample - no context,validation,nno
+Retning T-banen .,Missing MISC annotation for T-banen (metro system),validation,nob
+I tillegg får du mer trendy strikkeplagg i butikken Guðrun & Guðrun og hos Sirri .,LOC/ORG annotation errors in shop names,validation,nob
+I tillegg anbefales Áarstova , sushirestauranten Etika og restaurant Hafnia .,LOC/ORG annotation errors in restaurant names,validation,nob
+Verdensarv .,Very short 2-token sample with no entities - critical loss increase,validation,nob
+Revehi .,Very short 2-token sample with no entities - high loss increase,validation,nob
+Borten-biografi .,Very short 2-token sample with no entities - medium loss increase,validation,nob

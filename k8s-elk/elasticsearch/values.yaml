@@ -1,0 +1,61 @@
+# Elasticsearch Helm Values
+# Optimized for local development and NER data analysis
+
+# Cluster resources (adjust based on your cluster)
+replicas: 1  # Single node for development
+minimumMasterNodes: 1
+
+# Resource limits
+resources:
+  requests:
+    cpu: "500m"
+    memory: "1Gi"
+  limits:
+    cpu: "1000m"
+    memory: "2Gi"
+
+# Storage
+volumeClaimTemplate:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 10Gi
+
+# Enable security with auto-generated certificates
+esConfig:
+  elasticsearch.yml: |
+    xpack.security.enabled: true
+    xpack.security.enrollment.enabled: true
+    xpack.security.http.ssl.enabled: true
+    xpack.security.transport.ssl.enabled: true
+
+# Service type
+service:
+  type: NodePort
+  nodePorts:
+    http: 30920  # Access Elasticsearch at <node-ip>:30920
+  ports:
+    - name: http
+      protocol: TCP
+      port: 9200
+    - name: transport
+      protocol: TCP
+      port: 9300
+
+# Health checks
+readinessProbe:
+  failureThreshold: 3
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  successThreshold: 3
+  timeoutSeconds: 5
+
+# Persistence
+persistence:
+  enabled: true
+
+# Anti-affinity (disable for single node)
+antiAffinity: "soft"
+
+# Elasticsearch heap size
+esJavaOpts: "-Xmx1g -Xms1g"

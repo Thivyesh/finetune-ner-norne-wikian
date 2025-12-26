@@ -1,0 +1,45 @@
+# Kibana Helm Values
+# Optimized for local development and NER data analysis
+
+# Elasticsearch connection (HTTPS with security enabled)
+elasticsearchHosts: "https://elasticsearch-master:9200"
+
+# Replicas
+replicas: 1
+
+# Resource limits
+resources:
+  requests:
+    cpu: "250m"
+    memory: "512Mi"
+  limits:
+    cpu: "500m"
+    memory: "1Gi"
+
+# Service type
+service:
+  type: NodePort
+  nodePort: 30561  # Access Kibana at <node-ip>:30561
+  port: 5601
+
+# Kibana configuration
+kibanaConfig:
+  kibana.yml: |
+    server.name: kibana
+    server.host: "0.0.0.0"
+    elasticsearch.hosts: [ "https://elasticsearch-master:9200" ]
+    elasticsearch.ssl.verificationMode: certificate
+    monitoring.ui.container.elasticsearch.enabled: true
+
+# Health checks
+healthCheckPath: "/app/kibana"
+
+readinessProbe:
+  failureThreshold: 3
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  successThreshold: 3
+  timeoutSeconds: 5
+
+# Security (disabled for dev)
+# For production, enable authentication

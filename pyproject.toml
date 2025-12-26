@@ -1,0 +1,23 @@
+[project]
+name = "train-ner"
+version = "0.1.0"
+description = "NorNE NER fine-tuning with Norwegian BERT"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.12.0",
+    "conllu>=6.0.0",
+    "datasets>=4.4.1",
+    "evaluate>=0.4.6",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.8.0",
+    "seqeval>=1.2.2",
+    "tensorboardx>=2.6.4",
+    "torch>=2.9.1",
+    "transformers>=4.57.3",
+]
+
+[tool.uv.workspace]
+members = [
+    "k8s-elk",
+]

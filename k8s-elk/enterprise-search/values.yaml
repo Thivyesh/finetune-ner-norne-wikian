@@ -1,0 +1,58 @@
+# Enterprise Search configuration for NER Analysis
+
+# Replica count
+replicas: 1
+
+# Image settings
+image: "docker.elastic.co/enterprise-search/enterprise-search"
+imageTag: "8.5.1"  # Match your Elasticsearch version
+imagePullPolicy: "IfNotPresent"
+
+# Resource limits
+resources:
+  requests:
+    cpu: "500m"
+    memory: "2Gi"
+  limits:
+    cpu: "1000m"
+    memory: "4Gi"
+
+# Elasticsearch connection
+elasticsearchHosts: "https://elasticsearch-master:9200"
+
+# Secret for Elasticsearch credentials
+secret:
+  enabled: true
+
+# Service configuration
+service:
+  type: NodePort
+  port: 3002
+  nodePort: 30302
+
+# Enable encryption
+# Enterprise Search will connect to Elasticsearch using HTTPS
+secretMounts:
+  - name: elastic-certificates
+    secretName: elasticsearch-master-certs
+    path: /usr/share/enterprise-search/config/certs
+
+# Environment variables
+extraEnvs:
+  - name: "elasticsearch.username"
+    value: "elastic"
+  - name: "elasticsearch.password"
+    valueFrom:
+      secretKeyRef:
+        name: elasticsearch-master-credentials
+        key: password
+  - name: "elasticsearch.ssl.enabled"
+    value: "true"
+  - name: "elasticsearch.ssl.certificate_authority"
+    value: "/usr/share/enterprise-search/config/certs/ca.crt"
+  - name: "allow_es_settings_modification"
+    value: "true"
+  - name: "secret_management.encryption_keys"
+    value: "[changeme-encryption-key-32-characters-min]"
+  - name: "ent_search.external_url"
+    value: "http://localhost:30302"

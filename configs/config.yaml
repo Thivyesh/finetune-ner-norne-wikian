@@ -1,0 +1,60 @@
+# NER Training Configuration
+
+# Model settings
+model:
+  name: "NbAiLab/nb-bert-base"
+  max_length: 512
+
+# Dataset settings
+dataset:
+  name: "combined"  # Options: "norne", "wikiann", "combined"
+  config: "combined"  # Options: "bokmaal", "nynorsk", "combined" (for NorNE)
+  data_dir: "/Users/thivyeshahilathasan/Documents/Projects/hf/train_ner/norne_data"
+  combine_eval_sets: true  # If true, combines NorNE+WikiANN eval sets for general Norwegian NER; if false, uses only NorNE eval sets
+  remap_entity_types: true  # If true, maps GPE_ORG→ORG, GPE_LOC→LOC, drops PROD/DRV/EVT
+
+# Training settings
+training:
+  output_dir: "/Users/thivyeshahilathasan/Documents/Projects/hf/train_ner/nb-bert-norne-wikiann-ner-phase5"  # Phase 5: Gentle restarts with sweet spot LR
+  num_train_epochs: 20
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 8
+  learning_rate: 3.5e-5  # Phase 3 sweet spot (3.40e-5 average productive LR)
+  weight_decay: 0.15  # Strong regularization
+
+  # Phase 5: Gentle cosine restarts (escape plateau without catastrophic forgetting)
+  use_onecycle_lr: false  # Disable OneCycleLR
+  lr_scheduler_type: "cosine_with_restarts"  # Periodic gentle restarts
+  warmup_ratio: 0.05  # Quick 5% warmup (1 epoch)
+  lr_scheduler_kwargs:
+    num_cycles: 4  # 4 restarts = 5 cycles of ~4 epochs each
+
+  logging_steps: 100
+  eval_strategy: "epoch"
+  save_strategy: "epoch"
+  load_best_model_at_end: true
+  metric_for_best_model: "f1"
+  # Early stopping - higher patience for 20 epochs + restarts
+  early_stopping_patience: 6  # Allow model to recover from restarts
+  early_stopping_threshold: 0.001  # Minimum improvement threshold
+  
+  # Mac M4 specific
+  use_mps_device: true
+  fp16: false  # MPS doesn't support fp16
+
+# Evaluation settings
+evaluation:
+  test_sentences:
+    - "Erna Solberg er tidligere statsminister i Norge."
+    - "Jonas Gahr Støre jobber i Stortinget i Oslo."
+    - "Universitetet i Bergen ligger i Hordaland fylke."
+
+# Logging
+logging:
+  log_dir: "./logs"
+  verbose: true
+
+# Hub settings (optional)
+hub:
+  push_to_hub: true
+  repo_name: "thivy/nb-bert-cleaned-norne-wikiann-ner"
