@@ -1,0 +1,59 @@
+# HuggingFace Hub Configuration
+
+# Dataset repository settings
+dataset:
+  repo_id: "thivy/norwegian-ner-combined"
+  private: false
+  description: "Combined NorNE + WikiANN Norwegian NER dataset with 4 entity types (PER, ORG, LOC, MISC)"
+
+  # Dataset card metadata
+  metadata:
+    language:
+      - "no"
+      - "nb"  # Norwegian Bokmål
+      - "nn"  # Norwegian Nynorsk
+    license: "cc-by-4.0"
+    task_categories:
+      - "token-classification"
+    tags:
+      - "ner"
+      - "norwegian"
+      - "named-entity-recognition"
+      - "norne"
+      - "wikiann"
+    size_categories:
+      - "10K<n<100K"
+
+# Model repository settings
+model:
+  repo_id: "thivy/nb-bert-cleaned-norne-wikiann-ner"
+  private: false
+  description: "Norwegian NER model fine-tuned on NorNE + WikiANN dataset (F1: 0.9329)"
+
+  # Model card metadata
+  metadata:
+    language:
+      - "no"
+      - "nb"
+      - "nn"
+    license: "cc-by-4.0"
+    base_model: "NbAiLab/nb-bert-base"
+    tags:
+      - "ner"
+      - "norwegian"
+      - "named-entity-recognition"
+      - "norne"
+      - "wikiann"
+      - "token-classification"
+    pipeline_tag: "token-classification"
+
+  # Performance metrics
+  metrics:
+    f1: 0.9329
+    precision: 0.9299
+    recall: 0.9359
+    accuracy: 0.9877
+
+# Hub authentication
+# Note: Use `huggingface-cli login` to authenticate
+# Or set HF_TOKEN environment variable
